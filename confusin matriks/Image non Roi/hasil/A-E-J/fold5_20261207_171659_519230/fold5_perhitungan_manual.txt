@@ -1,0 +1,97 @@
+Fold: 5
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-A-E-J/best_model_custom_fold5.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[1035  110  659]
+ [2730 2613  759]
+ [ 170  233 8075]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 1035
+FN = jumlah baris - TP = 1804 - 1035 = 769
+FP = jumlah kolom - TP = 3935 - 1035 = 2900
+TN = total - TP - FN - FP = 16384 - 1035 - 769 - 2900 = 11680
+Precision = TP / (TP + FP) = 1035 / 3935 = 0.263024 (26.30%)
+Recall = TP / (TP + FN) = 1035 / 1804 = 0.573725 (57.37%)
+F1 = 2TP / (2TP + FP + FN) = 2070 / 5739 = 0.360690 (36.07%)
+IoU = TP / (TP + FP + FN) = 1035 / 4704 = 0.220026 (22.00%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 2613
+FN = jumlah baris - TP = 6102 - 2613 = 3489
+FP = jumlah kolom - TP = 2956 - 2613 = 343
+TN = total - TP - FN - FP = 16384 - 2613 - 3489 - 343 = 9939
+Precision = TP / (TP + FP) = 2613 / 2956 = 0.883965 (88.40%)
+Recall = TP / (TP + FN) = 2613 / 6102 = 0.428220 (42.82%)
+F1 = 2TP / (2TP + FP + FN) = 5226 / 9058 = 0.576949 (57.69%)
+IoU = TP / (TP + FP + FN) = 2613 / 6445 = 0.405431 (40.54%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 8075
+FN = jumlah baris - TP = 8478 - 8075 = 403
+FP = jumlah kolom - TP = 9493 - 8075 = 1418
+TN = total - TP - FN - FP = 16384 - 8075 - 403 - 1418 = 6488
+Precision = TP / (TP + FP) = 8075 / 9493 = 0.850627 (85.06%)
+Recall = TP / (TP + FN) = 8075 / 8478 = 0.952465 (95.25%)
+F1 = 2TP / (2TP + FP + FN) = 16150 / 17971 = 0.898670 (89.87%)
+IoU = TP / (TP + FP + FN) = 8075 / 9896 = 0.815986 (81.60%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 11723 / 16384 = 0.715515 (71.55%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 1035 / (1035 + 2900) = 1035 / 3935 = 0.263024
+Precision Green = 2613 / (2613 + 343) = 2613 / 2956 = 0.883965
+Precision Red = 8075 / (8075 + 1418) = 8075 / 9493 = 0.850627
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (1035 / 3935 + 2613 / 2956 + 8075 / 9493) / 3
+                = 0.665872 = 66.59%
+
+2. Recall macro
+
+Recall Background = 1035 / (1035 + 769) = 1035 / 1804 = 0.573725
+Recall Green = 2613 / (2613 + 3489) = 2613 / 6102 = 0.428220
+Recall Red = 8075 / (8075 + 403) = 8075 / 8478 = 0.952465
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (1035 / 1804 + 2613 / 6102 + 8075 / 8478) / 3
+             = 0.651470 = 65.15%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 1035) / ((2 x 1035) + 2900 + 769)
+              = 2070 / 5739 = 0.360690
+F1 Green = (2 x 2613) / ((2 x 2613) + 343 + 3489)
+              = 5226 / 9058 = 0.576949
+F1 Red = (2 x 8075) / ((2 x 8075) + 1418 + 403)
+              = 16150 / 17971 = 0.898670
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (2070 / 5739 + 5226 / 9058 + 16150 / 17971) / 3
+         = 0.612103 = 61.21%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.

@@ -1,0 +1,97 @@
+Fold: 1
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-B-E-J/best_model_custom_fold1.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[1005  667  132]
+ [1226 4834   42]
+ [ 996  715 6767]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 1005
+FN = jumlah baris - TP = 1804 - 1005 = 799
+FP = jumlah kolom - TP = 3227 - 1005 = 2222
+TN = total - TP - FN - FP = 16384 - 1005 - 799 - 2222 = 12358
+Precision = TP / (TP + FP) = 1005 / 3227 = 0.311435 (31.14%)
+Recall = TP / (TP + FN) = 1005 / 1804 = 0.557095 (55.71%)
+F1 = 2TP / (2TP + FP + FN) = 2010 / 5031 = 0.399523 (39.95%)
+IoU = TP / (TP + FP + FN) = 1005 / 4026 = 0.249627 (24.96%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 4834
+FN = jumlah baris - TP = 6102 - 4834 = 1268
+FP = jumlah kolom - TP = 6216 - 4834 = 1382
+TN = total - TP - FN - FP = 16384 - 4834 - 1268 - 1382 = 8900
+Precision = TP / (TP + FP) = 4834 / 6216 = 0.777671 (77.77%)
+Recall = TP / (TP + FN) = 4834 / 6102 = 0.792199 (79.22%)
+F1 = 2TP / (2TP + FP + FN) = 9668 / 12318 = 0.784868 (78.49%)
+IoU = TP / (TP + FP + FN) = 4834 / 7484 = 0.645911 (64.59%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 6767
+FN = jumlah baris - TP = 8478 - 6767 = 1711
+FP = jumlah kolom - TP = 6941 - 6767 = 174
+TN = total - TP - FN - FP = 16384 - 6767 - 1711 - 174 = 7732
+Precision = TP / (TP + FP) = 6767 / 6941 = 0.974932 (97.49%)
+Recall = TP / (TP + FN) = 6767 / 8478 = 0.798184 (79.82%)
+F1 = 2TP / (2TP + FP + FN) = 13534 / 15419 = 0.877748 (87.77%)
+IoU = TP / (TP + FP + FN) = 6767 / 8652 = 0.782131 (78.21%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 12606 / 16384 = 0.769409 (76.94%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 1005 / (1005 + 2222) = 1005 / 3227 = 0.311435
+Precision Green = 4834 / (4834 + 1382) = 4834 / 6216 = 0.777671
+Precision Red = 6767 / (6767 + 174) = 6767 / 6941 = 0.974932
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (1005 / 3227 + 4834 / 6216 + 6767 / 6941) / 3
+                = 0.688012 = 68.80%
+
+2. Recall macro
+
+Recall Background = 1005 / (1005 + 799) = 1005 / 1804 = 0.557095
+Recall Green = 4834 / (4834 + 1268) = 4834 / 6102 = 0.792199
+Recall Red = 6767 / (6767 + 1711) = 6767 / 8478 = 0.798184
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (1005 / 1804 + 4834 / 6102 + 6767 / 8478) / 3
+             = 0.715826 = 71.58%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 1005) / ((2 x 1005) + 2222 + 799)
+              = 2010 / 5031 = 0.399523
+F1 Green = (2 x 4834) / ((2 x 4834) + 1382 + 1268)
+              = 9668 / 12318 = 0.784868
+F1 Red = (2 x 6767) / ((2 x 6767) + 174 + 1711)
+              = 13534 / 15419 = 0.877748
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (2010 / 5031 + 9668 / 12318 + 13534 / 15419) / 3
+         = 0.687380 = 68.74%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.

@@ -1,0 +1,46 @@
+Fold: 1
+Gambar RGB ROI: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/OUTPUT/OUTPUT-A-E-I/best_model_custom_fold1.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[  79  273 1452]
+ [ 250 4527 1325]
+ [  13   86 8379]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 79
+FN = jumlah baris - TP = 1804 - 79 = 1725
+FP = jumlah kolom - TP = 342 - 79 = 263
+TN = total - TP - FN - FP = 16384 - 79 - 1725 - 263 = 14317
+Precision = TP / (TP + FP) = 79 / 342 = 0.230994 (23.10%)
+Recall = TP / (TP + FN) = 79 / 1804 = 0.043792 (4.38%)
+F1 = 2TP / (2TP + FP + FN) = 158 / 2146 = 0.073625 (7.36%)
+IoU = TP / (TP + FP + FN) = 79 / 2067 = 0.038220 (3.82%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 4527
+FN = jumlah baris - TP = 6102 - 4527 = 1575
+FP = jumlah kolom - TP = 4886 - 4527 = 359
+TN = total - TP - FN - FP = 16384 - 4527 - 1575 - 359 = 9923
+Precision = TP / (TP + FP) = 4527 / 4886 = 0.926525 (92.65%)
+Recall = TP / (TP + FN) = 4527 / 6102 = 0.741888 (74.19%)
+F1 = 2TP / (2TP + FP + FN) = 9054 / 10988 = 0.823990 (82.40%)
+IoU = TP / (TP + FP + FN) = 4527 / 6461 = 0.700666 (70.07%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 8379
+FN = jumlah baris - TP = 8478 - 8379 = 99
+FP = jumlah kolom - TP = 11156 - 8379 = 2777
+TN = total - TP - FN - FP = 16384 - 8379 - 99 - 2777 = 5129
+Precision = TP / (TP + FP) = 8379 / 11156 = 0.751076 (75.11%)
+Recall = TP / (TP + FN) = 8379 / 8478 = 0.988323 (98.83%)
+F1 = 2TP / (2TP + FP + FN) = 16758 / 19634 = 0.853519 (85.35%)
+IoU = TP / (TP + FP + FN) = 8379 / 11255 = 0.744469 (74.45%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 12985 / 16384 = 0.792542 (79.25%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.

@@ -1,0 +1,97 @@
+Fold: 4
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-B-E-J/best_model_custom_fold4.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[1152  351  301]
+ [1916 4058  128]
+ [ 611  396 7471]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 1152
+FN = jumlah baris - TP = 1804 - 1152 = 652
+FP = jumlah kolom - TP = 3679 - 1152 = 2527
+TN = total - TP - FN - FP = 16384 - 1152 - 652 - 2527 = 12053
+Precision = TP / (TP + FP) = 1152 / 3679 = 0.313129 (31.31%)
+Recall = TP / (TP + FN) = 1152 / 1804 = 0.638581 (63.86%)
+F1 = 2TP / (2TP + FP + FN) = 2304 / 5483 = 0.420208 (42.02%)
+IoU = TP / (TP + FP + FN) = 1152 / 4331 = 0.265989 (26.60%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 4058
+FN = jumlah baris - TP = 6102 - 4058 = 2044
+FP = jumlah kolom - TP = 4805 - 4058 = 747
+TN = total - TP - FN - FP = 16384 - 4058 - 2044 - 747 = 9535
+Precision = TP / (TP + FP) = 4058 / 4805 = 0.844537 (84.45%)
+Recall = TP / (TP + FN) = 4058 / 6102 = 0.665028 (66.50%)
+F1 = 2TP / (2TP + FP + FN) = 8116 / 10907 = 0.744109 (74.41%)
+IoU = TP / (TP + FP + FN) = 4058 / 6849 = 0.592495 (59.25%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 7471
+FN = jumlah baris - TP = 8478 - 7471 = 1007
+FP = jumlah kolom - TP = 7900 - 7471 = 429
+TN = total - TP - FN - FP = 16384 - 7471 - 1007 - 429 = 7477
+Precision = TP / (TP + FP) = 7471 / 7900 = 0.945696 (94.57%)
+Recall = TP / (TP + FN) = 7471 / 8478 = 0.881222 (88.12%)
+F1 = 2TP / (2TP + FP + FN) = 14942 / 16378 = 0.912321 (91.23%)
+IoU = TP / (TP + FP + FN) = 7471 / 8907 = 0.838778 (83.88%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 12681 / 16384 = 0.773987 (77.40%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 1152 / (1152 + 2527) = 1152 / 3679 = 0.313129
+Precision Green = 4058 / (4058 + 747) = 4058 / 4805 = 0.844537
+Precision Red = 7471 / (7471 + 429) = 7471 / 7900 = 0.945696
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (1152 / 3679 + 4058 / 4805 + 7471 / 7900) / 3
+                = 0.701121 = 70.11%
+
+2. Recall macro
+
+Recall Background = 1152 / (1152 + 652) = 1152 / 1804 = 0.638581
+Recall Green = 4058 / (4058 + 2044) = 4058 / 6102 = 0.665028
+Recall Red = 7471 / (7471 + 1007) = 7471 / 8478 = 0.881222
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (1152 / 1804 + 4058 / 6102 + 7471 / 8478) / 3
+             = 0.728277 = 72.83%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 1152) / ((2 x 1152) + 2527 + 652)
+              = 2304 / 5483 = 0.420208
+F1 Green = (2 x 4058) / ((2 x 4058) + 747 + 2044)
+              = 8116 / 10907 = 0.744109
+F1 Red = (2 x 7471) / ((2 x 7471) + 429 + 1007)
+              = 14942 / 16378 = 0.912321
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (2304 / 5483 + 8116 / 10907 + 14942 / 16378) / 3
+         = 0.692213 = 69.22%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.

@@ -1,0 +1,4 @@
+skenario,waktu_total_detik,waktu_tahap_1_detik,waktu_tahap_2_detik,jumlah_patch
+A-E-J gambar utuh,4619.750564582999,,,0
+A-E-J patching disk,4806.9114405,,,768
+A-E-J patching disk dua tahap,7525.675936458007,30.06569337500696,7495.610243083,768

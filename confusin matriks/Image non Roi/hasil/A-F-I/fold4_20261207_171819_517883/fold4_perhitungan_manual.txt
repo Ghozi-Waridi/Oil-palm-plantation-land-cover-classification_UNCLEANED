@@ -1,0 +1,97 @@
+Fold: 4
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-A-F-I/best_model_custom_fold4.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[ 791  358  655]
+ [1283 3863  956]
+ [ 219  405 7854]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 791
+FN = jumlah baris - TP = 1804 - 791 = 1013
+FP = jumlah kolom - TP = 2293 - 791 = 1502
+TN = total - TP - FN - FP = 16384 - 791 - 1013 - 1502 = 13078
+Precision = TP / (TP + FP) = 791 / 2293 = 0.344963 (34.50%)
+Recall = TP / (TP + FN) = 791 / 1804 = 0.438470 (43.85%)
+F1 = 2TP / (2TP + FP + FN) = 1582 / 4097 = 0.386136 (38.61%)
+IoU = TP / (TP + FP + FN) = 791 / 3306 = 0.239262 (23.93%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 3863
+FN = jumlah baris - TP = 6102 - 3863 = 2239
+FP = jumlah kolom - TP = 4626 - 3863 = 763
+TN = total - TP - FN - FP = 16384 - 3863 - 2239 - 763 = 9519
+Precision = TP / (TP + FP) = 3863 / 4626 = 0.835063 (83.51%)
+Recall = TP / (TP + FN) = 3863 / 6102 = 0.633071 (63.31%)
+F1 = 2TP / (2TP + FP + FN) = 7726 / 10728 = 0.720172 (72.02%)
+IoU = TP / (TP + FP + FN) = 3863 / 6865 = 0.562709 (56.27%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 7854
+FN = jumlah baris - TP = 8478 - 7854 = 624
+FP = jumlah kolom - TP = 9465 - 7854 = 1611
+TN = total - TP - FN - FP = 16384 - 7854 - 624 - 1611 = 6295
+Precision = TP / (TP + FP) = 7854 / 9465 = 0.829794 (82.98%)
+Recall = TP / (TP + FN) = 7854 / 8478 = 0.926398 (92.64%)
+F1 = 2TP / (2TP + FP + FN) = 15708 / 17943 = 0.875439 (87.54%)
+IoU = TP / (TP + FP + FN) = 7854 / 10089 = 0.778472 (77.85%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 12508 / 16384 = 0.763428 (76.34%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 791 / (791 + 1502) = 791 / 2293 = 0.344963
+Precision Green = 3863 / (3863 + 763) = 3863 / 4626 = 0.835063
+Precision Red = 7854 / (7854 + 1611) = 7854 / 9465 = 0.829794
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (791 / 2293 + 3863 / 4626 + 7854 / 9465) / 3
+                = 0.669940 = 66.99%
+
+2. Recall macro
+
+Recall Background = 791 / (791 + 1013) = 791 / 1804 = 0.438470
+Recall Green = 3863 / (3863 + 2239) = 3863 / 6102 = 0.633071
+Recall Red = 7854 / (7854 + 624) = 7854 / 8478 = 0.926398
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (791 / 1804 + 3863 / 6102 + 7854 / 8478) / 3
+             = 0.665980 = 66.60%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 791) / ((2 x 791) + 1502 + 1013)
+              = 1582 / 4097 = 0.386136
+F1 Green = (2 x 3863) / ((2 x 3863) + 763 + 2239)
+              = 7726 / 10728 = 0.720172
+F1 Red = (2 x 7854) / ((2 x 7854) + 1611 + 624)
+              = 15708 / 17943 = 0.875439
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (1582 / 4097 + 7726 / 10728 + 15708 / 17943) / 3
+         = 0.660582 = 66.06%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.

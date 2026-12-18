@@ -1,0 +1,9 @@
+# Web UI
+streamlit>=1.28.0
+
+# Image IO, tiling, and UI arrays; computation uses  Python modules.
+numpy>=1.24.0
+pillow>=10.0.0
+
+# Explicit Metal kernel inference (macOS Apple Silicon)
+mlx>=0.31.2

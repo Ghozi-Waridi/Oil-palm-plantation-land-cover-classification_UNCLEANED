@@ -1,0 +1,3 @@
+Scenario,Tahap,Detik,jumlah_patch
+A-E-J patching disk dua tahap,ekstraksi_dan_simpan,30.06569337500696,768
+A-E-J patching disk dua tahap,baca_fitur_dan_klasifikasi,7495.610243083,768

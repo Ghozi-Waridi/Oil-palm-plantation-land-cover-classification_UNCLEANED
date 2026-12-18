@@ -1,0 +1,17 @@
+[theme] # Bagian pengaturan tampilan tema Streamlit.
+primaryColor = "#2ecc71" # Warna utama elemen interaktif.
+backgroundColor = "#111827" # Warna latar utama halaman.
+secondaryBackgroundColor = "#1f2937" # Warna latar panel sekunder.
+textColor = "#ffffff" # Warna teks antarmuka.
+font = "sans serif" # Keluarga font antarmuka.
+
+[client] # Bagian opsi perilaku sisi klien.
+showErrorDetails = true # Tampilkan detail kesalahan di halaman.
+toolbarMode = "viewer" # Gunakan toolbar Streamlit untuk tampilan viewer.
+
+[logger] # Bagian konfigurasi pencatatan log Streamlit.
+level = "info" # Catat pesan INFO dan tingkat yang lebih serius.
+
+[server] # Bagian opsi server Streamlit.
+maxUploadSize = 200 # Batas unggahan per file dalam MB.
+enableXsrfProtection = true # Aktifkan perlindungan permintaan lintas situs.

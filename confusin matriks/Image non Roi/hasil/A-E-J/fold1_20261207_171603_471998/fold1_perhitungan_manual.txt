@@ -1,0 +1,97 @@
+Fold: 1
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-A-E-J/best_model_custom_fold1.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[1589  166   49]
+ [3723 2371    8]
+ [2230  407 5841]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 1589
+FN = jumlah baris - TP = 1804 - 1589 = 215
+FP = jumlah kolom - TP = 7542 - 1589 = 5953
+TN = total - TP - FN - FP = 16384 - 1589 - 215 - 5953 = 8627
+Precision = TP / (TP + FP) = 1589 / 7542 = 0.210687 (21.07%)
+Recall = TP / (TP + FN) = 1589 / 1804 = 0.880820 (88.08%)
+F1 = 2TP / (2TP + FP + FN) = 3178 / 9346 = 0.340039 (34.00%)
+IoU = TP / (TP + FP + FN) = 1589 / 7757 = 0.204847 (20.48%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 2371
+FN = jumlah baris - TP = 6102 - 2371 = 3731
+FP = jumlah kolom - TP = 2944 - 2371 = 573
+TN = total - TP - FN - FP = 16384 - 2371 - 3731 - 573 = 9709
+Precision = TP / (TP + FP) = 2371 / 2944 = 0.805367 (80.54%)
+Recall = TP / (TP + FN) = 2371 / 6102 = 0.388561 (38.86%)
+F1 = 2TP / (2TP + FP + FN) = 4742 / 9046 = 0.524210 (52.42%)
+IoU = TP / (TP + FP + FN) = 2371 / 6675 = 0.355206 (35.52%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 5841
+FN = jumlah baris - TP = 8478 - 5841 = 2637
+FP = jumlah kolom - TP = 5898 - 5841 = 57
+TN = total - TP - FN - FP = 16384 - 5841 - 2637 - 57 = 7849
+Precision = TP / (TP + FP) = 5841 / 5898 = 0.990336 (99.03%)
+Recall = TP / (TP + FN) = 5841 / 8478 = 0.688960 (68.90%)
+F1 = 2TP / (2TP + FP + FN) = 11682 / 14376 = 0.812604 (81.26%)
+IoU = TP / (TP + FP + FN) = 5841 / 8535 = 0.684359 (68.44%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 9801 / 16384 = 0.598206 (59.82%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 1589 / (1589 + 5953) = 1589 / 7542 = 0.210687
+Precision Green = 2371 / (2371 + 573) = 2371 / 2944 = 0.805367
+Precision Red = 5841 / (5841 + 57) = 5841 / 5898 = 0.990336
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (1589 / 7542 + 2371 / 2944 + 5841 / 5898) / 3
+                = 0.668796 = 66.88%
+
+2. Recall macro
+
+Recall Background = 1589 / (1589 + 215) = 1589 / 1804 = 0.880820
+Recall Green = 2371 / (2371 + 3731) = 2371 / 6102 = 0.388561
+Recall Red = 5841 / (5841 + 2637) = 5841 / 8478 = 0.688960
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (1589 / 1804 + 2371 / 6102 + 5841 / 8478) / 3
+             = 0.652780 = 65.28%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 1589) / ((2 x 1589) + 5953 + 215)
+              = 3178 / 9346 = 0.340039
+F1 Green = (2 x 2371) / ((2 x 2371) + 573 + 3731)
+              = 4742 / 9046 = 0.524210
+F1 Red = (2 x 5841) / ((2 x 5841) + 57 + 2637)
+              = 11682 / 14376 = 0.812604
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (3178 / 9346 + 4742 / 9046 + 11682 / 14376) / 3
+         = 0.558951 = 55.90%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.

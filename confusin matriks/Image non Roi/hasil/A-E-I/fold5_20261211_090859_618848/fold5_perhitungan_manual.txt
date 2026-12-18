@@ -1,0 +1,46 @@
+Fold: 5
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-A-E-I/best_model_custom_fold5.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[ 967  364  473]
+ [1106 4315  681]
+ [ 281  421 7776]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 967
+FN = jumlah baris - TP = 1804 - 967 = 837
+FP = jumlah kolom - TP = 2354 - 967 = 1387
+TN = total - TP - FN - FP = 16384 - 967 - 837 - 1387 = 13193
+Precision = TP / (TP + FP) = 967 / 2354 = 0.410790 (41.08%)
+Recall = TP / (TP + FN) = 967 / 1804 = 0.536031 (53.60%)
+F1 = 2TP / (2TP + FP + FN) = 1934 / 4158 = 0.465127 (46.51%)
+IoU = TP / (TP + FP + FN) = 967 / 3191 = 0.303040 (30.30%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 4315
+FN = jumlah baris - TP = 6102 - 4315 = 1787
+FP = jumlah kolom - TP = 5100 - 4315 = 785
+TN = total - TP - FN - FP = 16384 - 4315 - 1787 - 785 = 9497
+Precision = TP / (TP + FP) = 4315 / 5100 = 0.846078 (84.61%)
+Recall = TP / (TP + FN) = 4315 / 6102 = 0.707145 (70.71%)
+F1 = 2TP / (2TP + FP + FN) = 8630 / 11202 = 0.770398 (77.04%)
+IoU = TP / (TP + FP + FN) = 4315 / 6887 = 0.626543 (62.65%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 7776
+FN = jumlah baris - TP = 8478 - 7776 = 702
+FP = jumlah kolom - TP = 8930 - 7776 = 1154
+TN = total - TP - FN - FP = 16384 - 7776 - 702 - 1154 = 6752
+Precision = TP / (TP + FP) = 7776 / 8930 = 0.870773 (87.08%)
+Recall = TP / (TP + FN) = 7776 / 8478 = 0.917197 (91.72%)
+F1 = 2TP / (2TP + FP + FN) = 15552 / 17408 = 0.893382 (89.34%)
+IoU = TP / (TP + FP + FN) = 7776 / 9632 = 0.807309 (80.73%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 13058 / 16384 = 0.796997 (79.70%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.

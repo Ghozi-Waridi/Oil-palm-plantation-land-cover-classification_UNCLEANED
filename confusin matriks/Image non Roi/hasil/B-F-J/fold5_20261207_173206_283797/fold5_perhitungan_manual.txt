@@ -1,0 +1,97 @@
+Fold: 5
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-B-F-J/best_model_custom_fold5.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[1084  320  400]
+ [1726 4099  277]
+ [ 474  339 7665]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 1084
+FN = jumlah baris - TP = 1804 - 1084 = 720
+FP = jumlah kolom - TP = 3284 - 1084 = 2200
+TN = total - TP - FN - FP = 16384 - 1084 - 720 - 2200 = 12380
+Precision = TP / (TP + FP) = 1084 / 3284 = 0.330085 (33.01%)
+Recall = TP / (TP + FN) = 1084 / 1804 = 0.600887 (60.09%)
+F1 = 2TP / (2TP + FP + FN) = 2168 / 5088 = 0.426101 (42.61%)
+IoU = TP / (TP + FP + FN) = 1084 / 4004 = 0.270729 (27.07%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 4099
+FN = jumlah baris - TP = 6102 - 4099 = 2003
+FP = jumlah kolom - TP = 4758 - 4099 = 659
+TN = total - TP - FN - FP = 16384 - 4099 - 2003 - 659 = 9623
+Precision = TP / (TP + FP) = 4099 / 4758 = 0.861496 (86.15%)
+Recall = TP / (TP + FN) = 4099 / 6102 = 0.671747 (67.17%)
+F1 = 2TP / (2TP + FP + FN) = 8198 / 10860 = 0.754880 (75.49%)
+IoU = TP / (TP + FP + FN) = 4099 / 6761 = 0.606271 (60.63%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 7665
+FN = jumlah baris - TP = 8478 - 7665 = 813
+FP = jumlah kolom - TP = 8342 - 7665 = 677
+TN = total - TP - FN - FP = 16384 - 7665 - 813 - 677 = 7229
+Precision = TP / (TP + FP) = 7665 / 8342 = 0.918844 (91.88%)
+Recall = TP / (TP + FN) = 7665 / 8478 = 0.904105 (90.41%)
+F1 = 2TP / (2TP + FP + FN) = 15330 / 16820 = 0.911415 (91.14%)
+IoU = TP / (TP + FP + FN) = 7665 / 9155 = 0.837247 (83.72%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 12848 / 16384 = 0.784180 (78.42%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 1084 / (1084 + 2200) = 1084 / 3284 = 0.330085
+Precision Green = 4099 / (4099 + 659) = 4099 / 4758 = 0.861496
+Precision Red = 7665 / (7665 + 677) = 7665 / 8342 = 0.918844
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (1084 / 3284 + 4099 / 4758 + 7665 / 8342) / 3
+                = 0.703475 = 70.35%
+
+2. Recall macro
+
+Recall Background = 1084 / (1084 + 720) = 1084 / 1804 = 0.600887
+Recall Green = 4099 / (4099 + 2003) = 4099 / 6102 = 0.671747
+Recall Red = 7665 / (7665 + 813) = 7665 / 8478 = 0.904105
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (1084 / 1804 + 4099 / 6102 + 7665 / 8478) / 3
+             = 0.725580 = 72.56%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 1084) / ((2 x 1084) + 2200 + 720)
+              = 2168 / 5088 = 0.426101
+F1 Green = (2 x 4099) / ((2 x 4099) + 659 + 2003)
+              = 8198 / 10860 = 0.754880
+F1 Red = (2 x 7665) / ((2 x 7665) + 677 + 813)
+              = 15330 / 16820 = 0.911415
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (2168 / 5088 + 8198 / 10860 + 15330 / 16820) / 3
+         = 0.697465 = 69.75%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.

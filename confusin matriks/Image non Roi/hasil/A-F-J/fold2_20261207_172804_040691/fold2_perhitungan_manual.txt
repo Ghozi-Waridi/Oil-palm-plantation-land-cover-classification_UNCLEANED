@@ -1,0 +1,97 @@
+Fold: 2
+Gambar RGB: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/images/00524.png
+Mask: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE ROI/patcher/labels/00524.png
+Model: /Users/ghoziwaridi/PEMOGRAMAN/Python/penelitian/Sawit_MLX/FIKS BANGET CODINGAN/IMAGE NO ROI/RESULT-2/output-A-F-J/best_model_custom_fold2.npz
+Ukuran: 128 x 128
+
+CONFUSION MATRIX SATU GAMBAR
+Baris = aktual; kolom = prediksi.
+Urutan kelas: Background, Green, Red
+[[1074  165  565]
+ [2660 3060  382]
+ [ 258  253 7967]]
+Jumlah piksel = 16384
+
+Kelas Background (one-vs-rest):
+TP = CM[0,0] = 1074
+FN = jumlah baris - TP = 1804 - 1074 = 730
+FP = jumlah kolom - TP = 3992 - 1074 = 2918
+TN = total - TP - FN - FP = 16384 - 1074 - 730 - 2918 = 11662
+Precision = TP / (TP + FP) = 1074 / 3992 = 0.269038 (26.90%)
+Recall = TP / (TP + FN) = 1074 / 1804 = 0.595344 (59.53%)
+F1 = 2TP / (2TP + FP + FN) = 2148 / 5796 = 0.370600 (37.06%)
+IoU = TP / (TP + FP + FN) = 1074 / 4722 = 0.227446 (22.74%)
+
+Kelas Green (one-vs-rest):
+TP = CM[1,1] = 3060
+FN = jumlah baris - TP = 6102 - 3060 = 3042
+FP = jumlah kolom - TP = 3478 - 3060 = 418
+TN = total - TP - FN - FP = 16384 - 3060 - 3042 - 418 = 9864
+Precision = TP / (TP + FP) = 3060 / 3478 = 0.879816 (87.98%)
+Recall = TP / (TP + FN) = 3060 / 6102 = 0.501475 (50.15%)
+F1 = 2TP / (2TP + FP + FN) = 6120 / 9580 = 0.638831 (63.88%)
+IoU = TP / (TP + FP + FN) = 3060 / 6520 = 0.469325 (46.93%)
+
+Kelas Red (one-vs-rest):
+TP = CM[2,2] = 7967
+FN = jumlah baris - TP = 8478 - 7967 = 511
+FP = jumlah kolom - TP = 8914 - 7967 = 947
+TN = total - TP - FN - FP = 16384 - 7967 - 511 - 947 = 6959
+Precision = TP / (TP + FP) = 7967 / 8914 = 0.893763 (89.38%)
+Recall = TP / (TP + FN) = 7967 / 8478 = 0.939726 (93.97%)
+F1 = 2TP / (2TP + FP + FN) = 15934 / 17392 = 0.916168 (91.62%)
+IoU = TP / (TP + FP + FN) = 7967 / 9425 = 0.845305 (84.53%)
+
+Pixel accuracy = jumlah diagonal / total piksel = 12101 / 16384 = 0.738586 (73.86%)
+Metrik satu gambar bukan ukuran performa seluruh dataset.
+
+PERHITUNGAN MANUAL METRIK KESELURUHAN (MACRO)
+
+Macro menggunakan rata-rata metrik setiap kelas. Ketiga kelas memiliki
+bobot yang sama, tanpa memperhitungkan jumlah piksel tiap kelas.
+
+1. Precision macro
+
+Precision Background = 1074 / (1074 + 2918) = 1074 / 3992 = 0.269038
+Precision Green = 3060 / (3060 + 418) = 3060 / 3478 = 0.879816
+Precision Red = 7967 / (7967 + 947) = 7967 / 8914 = 0.893763
+
+Precision macro = (Precision Background + Precision Green + Precision Red) / 3
+                = (1074 / 3992 + 3060 / 3478 + 7967 / 8914) / 3
+                = 0.680872 = 68.09%
+
+2. Recall macro
+
+Recall Background = 1074 / (1074 + 730) = 1074 / 1804 = 0.595344
+Recall Green = 3060 / (3060 + 3042) = 3060 / 6102 = 0.501475
+Recall Red = 7967 / (7967 + 511) = 7967 / 8478 = 0.939726
+
+Recall macro = (Recall Background + Recall Green + Recall Red) / 3
+             = (1074 / 1804 + 3060 / 6102 + 7967 / 8478) / 3
+             = 0.678848 = 67.88%
+
+3. F1-score setiap kelas
+
+F1 = 2 x Precision x Recall / (Precision + Recall)
+   = 2 x TP / (2 x TP + FP + FN)
+
+F1 Background = (2 x 1074) / ((2 x 1074) + 2918 + 730)
+              = 2148 / 5796 = 0.370600
+F1 Green = (2 x 3060) / ((2 x 3060) + 418 + 3042)
+              = 6120 / 9580 = 0.638831
+F1 Red = (2 x 7967) / ((2 x 7967) + 947 + 511)
+              = 15934 / 17392 = 0.916168
+
+4. F1-score keseluruhan (macro-F1)
+
+Macro-F1 = (F1 Background + F1 Green + F1 Red) / 3
+         = (2148 / 5796 + 6120 / 9580 + 15934 / 17392) / 3
+         = 0.641867 = 64.19%
+
+Pecahan digunakan dalam perhitungan agar pembulatan nilai per kelas
+tidak memengaruhi hasil akhir. Macro-F1 adalah rata-rata F1 tiap kelas,
+bukan F1 yang dihitung dari precision macro dan recall macro.
+
+Metrik di atas hanya untuk gambar 00524.png, bukan performa fold ini pada
+seluruh test set. Untuk metrik seluruh test set, gabungkan confusion matrix
+semua gambar uji terlebih dahulu, lalu hitung metrik dari matriks tersebut.
